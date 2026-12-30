@@ -1,0 +1,55 @@
+﻿<aside>
+  <strong
+    ><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7" /></svg
+    >Placement Portal</strong
+  >
+  <nav aria-label="Admin panel">
+    @for (item of pages; track item.id) {
+      <button
+        [disabled]="data.saving()"
+        [attr.aria-current]="page() === item ? 'page' : null"
+        (click)="page.set(item); data.clear(); heading.focus()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg
+        >{{ item.label }}
+      </button>
+    }
+  </nav>
+  <button class="logout" (click)="auth.logout()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg
+    >Sign out
+  </button>
+</aside>
+<main>
+  <header>
+    Admin Panel<button [disabled]="data.busy()" (click)="refresh()">↻ Refresh</button>
+  </header>
+  <div class="content">
+    <h1 #heading tabindex="-1">
+      {{ page().id === 'overview' ? 'Admin dashboard' : page().label }}
+    </h1>
+    <div role="status">{{ data.saving() ? 'Saving changes…' : data.message() }}</div>
+    @if (data.loading().length) {
+      <p role="status">Loading {{ data.loading().join(', ') }}…</p>
+    }
+    <div role="alert">{{ data.error() }}</div>
+    @for (kind of kinds; track kind) {
+      @if (data.errors()[kind]; as problem) {
+        <p role="alert">
+          Cannot load {{ kind }}. {{ problem }}
+          <button [disabled]="data.saving()" (click)="data.load(kind)">Retry {{ kind }}</button>
+        </p>
+      }
+      @if (page().id === kind) {
+        <app-admin-records [kind]="kind" />
+      }
+    }
+    @if (page().id === 'overview' || page().id === 'analytics') {
+      <app-admin-analytics
+        [expanded]="page().id === 'analytics'"
+        (expand)="page.set(pages[5]); heading.focus()"
+      />
+    }
+  </div>
+</main>

@@ -1,0 +1,69 @@
+﻿@let m = metrics();
+<div class="cards">
+  @for (card of m.cards; track card.label) {
+    <div>
+      {{ card.label }}<b>{{ card.value ?? '—' }}</b>
+    </div>
+  }
+</div>
+<div class="panels">
+  <section>
+    <h2>Application status</h2>
+    @for (row of m.distribution; track row.label) {
+      <p>
+        {{ row.label }} <b>{{ row.value ?? '—' }}</b>
+      </p>
+      <div class="track">
+        <div [attr.data-status]="row.label" [style.width.%]="width(row.value, m.apps)"></div>
+      </div>
+    }
+    @if (m.apps === 0) {
+      <p>No applications yet.</p>
+    }
+  </section>
+  <section>
+    <h2>Placement outcomes</h2>
+    <p>
+      Selection <b>{{ m.selection === undefined ? '—' : m.selection + '%' }}</b>
+    </p>
+    <div class="track"><div [style.width.%]="m.selection ?? 0"></div></div>
+    <small>Selected applications / total applications</small>
+    <p>
+      Placement <b>{{ m.placement === undefined ? '—' : m.placement + '%' }}</b>
+    </p>
+    <div class="track"><div data-status="Selected" [style.width.%]="m.placement ?? 0"></div></div>
+    <small
+      >Distinct selected registered students ({{ m.placement === undefined ? '—' : m.registered }})
+      / registered students ({{ m.students ?? '—' }})</small
+    >
+  </section>
+  @if (expanded()) {
+    <section>
+      <h2>Portal totals</h2>
+      @for (row of m.totals; track row.label) {
+        <p>
+          {{ row.label }} <b>{{ row.value ?? '—' }}</b>
+        </p>
+        <div class="track"><div [style.width.%]="width(row.value, maximum())"></div></div>
+      }
+    </section>
+    <section>
+      <h2>Jobs by company</h2>
+      @if (companies(); as counts) {
+        @for (row of counts; track $index) {
+          <p>
+            {{ row.label }} <b>{{ row.value }}</b>
+          </p>
+          <div class="track"><div [style.width.%]="width(row.value, counts[0].value)"></div></div>
+        } @empty {
+          <p>No companies or jobs available.</p>
+        }
+      } @else {
+        <p>Waiting for job data.</p>
+      }
+    </section>
+  }
+</div>
+@if (!expanded()) {
+  <button (click)="expand.emit()">View placement analytics →</button>
+}

@@ -1,0 +1,107 @@
+<aside>
+  <strong
+    ><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7" /></svg
+    >Placement Portal</strong
+  >
+  <nav aria-label="Company">
+    @for (item of pages; track item) {
+      <button
+        [disabled]="data.saving()"
+        [attr.aria-current]="page() === item ? 'page' : null"
+        (click)="go(item)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons[$index]" /></svg
+        >{{ item }}
+      </button>
+    }
+  </nav>
+  <button class="logout" (click)="auth.logout()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg
+    >Sign out
+  </button>
+</aside>
+<main>
+  <header>
+    <div>Welcome, <bdi>{{ auth.displayName() ?? 'Company' }}</bdi></div>
+    <button
+      [disabled]="data.loadingJobs() || data.loadingApps() || data.saving()"
+      (click)="refresh()"
+    >
+      ↻ Refresh
+    </button>
+  </header>
+  <div class="content">
+    <h1 #heading tabindex="-1">
+      {{ editing() ? 'Edit job' : page() === 'Dashboard' ? 'Company dashboard' : page() }}
+    </h1>
+    <div role="status">{{ data.saving() ? 'Saving changes…' : data.message() }}</div>
+    <div role="alert">{{ data.error() }}</div>
+    @if (data.jobsError()) {
+      <p role="alert">
+        Jobs unavailable. {{ data.jobsError() }}
+        <button [disabled]="data.saving()" (click)="data.loadJobs()">Retry jobs</button>
+      </p>
+    }
+    @if (data.appsError()) {
+      <p role="alert">
+        Applications unavailable. {{ data.appsError() }}
+        <button [disabled]="data.saving()" (click)="data.loadApps()">Retry applications</button>
+      </p>
+    }
+    @if (page() === 'Dashboard') {
+      <div class="stats">
+        @for (stat of data.stats(); track stat.label) {
+          <div>
+            {{ stat.label }}<b>{{ stat.value ?? '—' }}</b>
+          </div>
+        }
+      </div>
+    }
+    @if (page() === 'Post New Job') {
+      <app-company-editor
+        [job]="editing()"
+        (saved)="go('Manage Jobs', null, true)"
+        (cancelled)="go('Manage Jobs')"
+      />
+    }
+    @if (page() === 'Dashboard' || page() === 'Manage Jobs') {
+      <section>
+        <div class="bar">
+          <h2>Posted jobs</h2>
+          <button class="primary" [disabled]="data.saving()" (click)="go('Post New Job')">
+            + Post new job
+          </button>
+        </div>
+        @if (data.loadingJobs()) {
+          <p role="status">Loading jobs…</p>
+        }
+        @if (data.jobs()) {
+          <app-company-jobs
+            [overview]="page() === 'Dashboard'"
+            (edit)="go('Post New Job', $event)"
+            (more)="go('Manage Jobs')"
+          />
+        }
+      </section>
+    }
+    @if (page() === 'Dashboard' || page() === 'Student Applications') {
+      <section>
+        <div class="bar">
+          <h2>Student applications</h2>
+          @if (page() === 'Dashboard') {
+            <button [disabled]="data.saving()" (click)="go('Student Applications')">
+              View all
+            </button>
+          }
+        </div>
+        @if (data.loadingApps()) {
+          <p role="status">Loading applications…</p>
+        }
+        @if (data.applications()) {
+          <app-company-applications [overview]="page() === 'Dashboard'" />
+        }
+      </section>
+    }
+  </div>
+</main>

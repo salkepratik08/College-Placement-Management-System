@@ -1,0 +1,106 @@
+<section>
+  <h2>Available jobs</h2>
+  @if (data.jobError()) {
+    <p role="alert">
+      Jobs unavailable. {{ data.jobError() }} <button (click)="data.loadJobs()">Retry</button>
+    </p>
+  } @else if (data.jobs(); as jobs) {
+    @if (jobs.length) {
+      <div class="filters">
+        <input
+          type="search"
+          aria-label="Search jobs"
+          placeholder="Search jobs or companies"
+          #search
+          [value]="query()"
+          (input)="query.set(search.value)"
+        />
+        <select
+          aria-label="Location"
+          #place
+          [value]="location()"
+          (change)="location.set(place.value)"
+        >
+          <option value="">All locations</option>
+          @for (city of locations(); track city) {
+            <option [value]="city">{{ city }}</option>
+          }
+        </select>
+        <select
+          aria-label="Application filter"
+          #state
+          [disabled]="!data.history()"
+          [value]="filter()"
+          (change)="filter.set(state.value)"
+        >
+          <option value="">All jobs</option>
+          <option value="new">Not applied</option>
+          <option value="applied">Applied</option>
+        </select>
+      </div>
+      <div class="grid">
+        @for (job of results(); track job.id) {
+          <article>
+            <div class="title">
+              <b aria-hidden="true">{{ (job.company || job.title).slice(0, 1) }}</b>
+              <div>
+                <h3>{{ job.title }}</h3>
+                {{ job.company }}
+              </div>
+            </div>
+            <div class="tags">
+              @for (tag of [job.location, job.type, job.salary]; track $index) {
+                @if (tag) {
+                  <span>{{ tag }}</span>
+                }
+              }
+            </div>
+            <details>
+              <summary>Job details</summary>
+              @if (job.description) {
+                <p>{{ job.description }}</p>
+              }
+              @if (job.requiredSkills) {
+                <p>Required skills: {{ job.requiredSkills }}</p>
+              }
+              @if (job.eligibility) {
+                <p>Eligibility: {{ job.eligibility }}</p>
+              }
+              @if (job.deadline) {
+                <p>Apply by {{ job.deadline }}</p>
+              }
+              @if (!job.requiredSkills && !job.eligibility && !job.description && !job.deadline) {
+                <p>No further details provided.</p>
+              }
+            </details>
+            <button
+              [attr.aria-label]="
+                (data.applied().has(job.id) ? 'Applied' : 'Apply now') +
+                ' — ' +
+                job.title +
+                ' ' +
+                job.company
+              "
+              [disabled]="!data.history() || !!data.sending() || data.applied().has(job.id)"
+              (click)="data.apply(job)"
+            >
+              @if (data.applied().has(job.id)) {
+                Applied
+              } @else if (data.sending() === job.id) {
+                Applying…
+              } @else {
+                Apply Now
+              }
+            </button>
+          </article>
+        } @empty {
+          <p role="status">No matching jobs. <button (click)="reset()">Clear filters</button></p>
+        }
+      </div>
+    } @else {
+      <p>No jobs are available right now.</p>
+    }
+  } @else {
+    <p role="status">Loading jobs…</p>
+  }
+</section>

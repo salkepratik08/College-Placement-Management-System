@@ -1,0 +1,115 @@
+<main>
+  <app-campus />
+  <section>
+    <form novalidate (submit)="submit($event, mail, password)" (input)="error.set('')">
+      <h1 tabindex="-1">Welcome back</h1>
+      @if (registered) {
+        <p role="status">Account created successfully. Sign in with your new credentials.</p>
+      } @else {
+        <p>Sign in to your placement account.</p>
+      }
+      <fieldset [disabled]="loading()">
+        <legend>Sign in as</legend>
+        <div class="roles">
+          @for (item of roles; track item) {
+            <label class="choice">
+              <input
+                type="radio"
+                name="role"
+                [value]="item"
+                [checked]="role() === item"
+                (change)="role.set(item)"
+              />
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                @switch (item) {
+                  @case ('Student') {
+                    <path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7" />
+                  }
+                  @case ('Company') {
+                    <rect x="3" y="7" width="18" height="14" rx="2" />
+                    <path d="M8 7V4h8v3M3 12q9 4 18 0M12 13v3" />
+                  }
+                  @case ('Admin') {
+                    <path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM9 12l2 2 4-5" />
+                  }
+                }</svg
+              >{{ item }}
+            </label>
+          }
+        </div>
+        <label for="email">Email address</label>
+        <div class="field">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <path d="M3 7l9 6 9-6" />
+          </svg>
+          <input
+            #mail
+            id="email"
+            type="email"
+            [formField]="fields.email"
+            autocomplete="username"
+            placeholder="you@example.com"
+            aria-describedby="email-error"
+          />
+        </div>
+        <div id="email-error" class="error">
+          @if (fields.email().touched() && fields.email().invalid()) {
+            Enter a valid email address.
+          }
+        </div>
+        <label for="password">Password</label>
+        <div class="field">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="2" />
+            <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" />
+          </svg>
+          <input
+            #password
+            id="password"
+            [type]="visible() ? 'text' : 'password'"
+            [formField]="fields.password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            aria-describedby="password-error"
+          />
+          <button
+            type="button"
+            [attr.aria-label]="visible() ? 'Hide password' : 'Show password'"
+            (click)="visible.set(!visible())"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2 12Q12-3 22 12Q12 27 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              @if (visible()) {
+                <path d="M3 3l18 18" />
+              }
+            </svg>
+          </button>
+        </div>
+        <div id="password-error" class="error">
+          @if (fields.password().touched() && fields.password().invalid()) {
+            Enter at least 8 characters.
+          }
+        </div>
+      </fieldset>
+      <div role="alert" class="error">{{ error() }}</div>
+      <button type="submit" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spin"></span> Signing in…
+        } @else {
+          Sign in
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        }
+      </button>
+      <footer>
+        New to the portal?
+        <a
+          routerLink="/register"
+          [queryParams]="{ role: role() === 'Company' ? 'Company' : 'Student' }"
+          >Create Account</a
+        >
+      </footer>
+    </form>
+  </section>
+</main>

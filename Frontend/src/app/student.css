@@ -1,0 +1,254 @@
+﻿:host {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  background: #f4f7fc;
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+aside {
+  background: linear-gradient(#102e59, #081d3b);
+  color: white;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+aside > * {
+  flex-shrink: 0;
+}
+strong,
+button,
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+strong {
+  font-size: 1.16rem;
+  padding: 0 8px 40px;
+}
+svg {
+  flex-shrink: 0;
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+strong svg {
+  width: 32px;
+  color: #aacfff;
+}
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  border-radius: 9px;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+aside button {
+  width: 100%;
+  margin-bottom: 6px;
+}
+aside button:hover,
+button[aria-current] {
+  background: #235597;
+}
+aside button:focus-visible {
+  outline-color: white;
+}
+.logout {
+  margin-top: auto;
+}
+header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: white;
+  padding: 12px 5%;
+  font-weight: 600;
+  border-bottom: 1px solid #dde5f1;
+}
+main button {
+  display: inline-flex;
+  border: 1px solid #ced9ea;
+  padding: 8px 12px;
+}
+main button:hover {
+  background: #edf4ff;
+}
+.content {
+  padding: 28px 5%;
+  max-width: 1500px;
+  margin: auto;
+}
+h1 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+  margin: 0 0 22px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.stats div,
+section {
+  background: white;
+  border: 1px solid #dee6f1;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 14px #102e5906;
+}
+.stats div {
+  color: #475e7b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.stats div:first-child {
+  background: #123664;
+  color: white;
+}
+b {
+  display: block;
+  font-size: 2rem;
+  margin-top: 8px;
+}
+.stats div:nth-child(3) b {
+  color: #935404;
+}
+.stats div:nth-child(4) b,
+[role='status'] {
+  color: #086548;
+}
+.stats div:last-child b,
+[role='alert'] {
+  color: #a52940;
+}
+section {
+  margin-top: 22px;
+}
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.93rem;
+}
+th,
+td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #e3eaf4;
+}
+th {
+  background: #f4f7fc;
+}
+span {
+  background: #edf2fc;
+  padding: 5px 10px;
+  border-radius: 24px;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+[data-status='Pending'] {
+  background: #fff3d6;
+  color: #804600;
+}
+[data-status='Selected'] {
+  background: #d9f7ea;
+  color: #07583d;
+}
+[data-status='Rejected'] {
+  background: #ffe7eb;
+  color: #98233a;
+}
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  :host {
+    display: block;
+  }
+  aside {
+    position: static;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    padding: 12px;
+  }
+  strong {
+    padding: 4px 0;
+    font-size: 1rem;
+  }
+  .logout {
+    margin: 0 0 0 auto;
+    width: auto;
+    padding: 12px 8px;
+  }
+  nav {
+    order: 1;
+    flex: 0 0 100%;
+    display: flex;
+    gap: 6px;
+  }
+  nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: normal;
+    justify-content: center;
+    margin: 0;
+    font-size: 0.84rem;
+    padding: 8px 4px;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 580px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stats div,
+  section {
+    padding: 12px;
+  }
+  .stats div:first-child {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  b {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  th,
+  td {
+    padding: 12px 4px;
+    font-size: 0.82rem;
+  }
+  span {
+    padding: 4px 6px;
+    font-size: 0.78rem;
+  }
+  .content {
+    padding: 20px 4%;
+  }
+  .logout svg {
+    display: none;
+  }
+}

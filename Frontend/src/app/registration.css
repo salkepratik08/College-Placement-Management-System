@@ -1,0 +1,29 @@
+﻿.roles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.choice {
+  flex-direction: row;
+  gap: 10px;
+}
+section {
+  padding-block: 32px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+fieldset > label {
+  margin: 15px 0 6px;
+}
+p {
+  margin-bottom: 20px;
+}
+.field input {
+  padding-block: 12px;
+}
+button[type='submit'] {
+  margin-top: 22px;
+}
+@media (max-width: 380px) {
+  .choice {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,89 @@
+﻿.cards,
+.panels {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.panels {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0;
+}
+.cards div,
+section {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #dce5f1;
+  padding: 20px;
+  box-shadow: 0 4px 14px #102e5906;
+}
+.cards div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 0.91rem;
+  color: #465d79;
+}
+.cards div:first-child,
+.cards div:last-child {
+  background: linear-gradient(125deg, #102e59, #205698);
+  color: white;
+}
+.cards b {
+  font-size: 1.95rem;
+  margin-top: auto;
+}
+h2 {
+  font-size: 1.16rem;
+  margin: 0;
+}
+p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+small {
+  color: #48607b;
+}
+.track {
+  background: #edf2fa;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.track div {
+  height: 10px;
+  background: #285fa4;
+}
+[data-status='Selected'] {
+  background: #10795c !important;
+}
+[data-status='Rejected'] {
+  background: #bf4053 !important;
+}
+[data-status='Pending'] {
+  background: #b27212 !important;
+}
+button {
+  padding: 12px 18px;
+  border: 0;
+  background: #123664;
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+}
+@media (max-width: 720px), (min-width: 901px) and (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cards div {
+    padding: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,23 @@
+﻿@media (max-width: 900px) {
+  nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  nav button {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+@media (max-width: 410px) {
+  nav svg {
+    display: none;
+  }
+  nav button {
+    justify-content: center;
+    text-align: center;
+  }
+}

@@ -1,0 +1,104 @@
+﻿@if (rows(); as all) {
+  @if (all.length) {
+    <div class="toolbar">
+      <input
+        type="search"
+        #search
+        [value]="query()"
+        (input)="query.set(search.value)"
+        [attr.aria-label]="'Search ' + kind()"
+        [placeholder]="'Search ' + kind() + ' by ID or details'"
+      />
+      <select #choice [attr.aria-label]="filterLabel()" (change)="filter.set(choice.value)">
+        <option value="">All · {{ filterLabel() }}</option>
+        @for (group of groups(); track group) {
+          <option [value]="group" [selected]="filter() === group">{{ group }}</option>
+        }
+      </select>
+      <button (click)="filter.set(''); choice.value = ''; query.set('')">Clear</button>
+    </div>
+    <p role="status">{{ results().length }} of {{ all.length }} {{ kind() }}</p>
+    @for (row of results(); track row.id) {
+      <article>
+        <div class="line">
+          <div>
+            <small>{{ label() }} #{{ row.id }}</small>
+            <h2>{{ row.title }}</h2>
+          </div>
+          @if (kind() === 'applications') {
+            <span [attr.data-status]="row.status">{{ row.status }}</span>
+          }
+        </div>
+        @if (kind() === 'students' || kind() === 'companies') {
+          <p>{{ row.email || 'Email unavailable' }}</p>
+        }
+        @if (kind() === 'applications') {
+          <dl>
+            @for (field of row.fields; track field[0]) {
+              <div>
+                <dt>{{ field[0] }}</dt>
+                <dd>{{ field[1] }}</dd>
+              </div>
+            }
+          </dl>
+        } @else {
+          @if (kind() === 'jobs') {
+            <p>{{ row.company }} · {{ row.group }}</p>
+          }
+          <details>
+            <summary>View details</summary>
+            <dl>
+              @for (field of row.fields; track field[0]) {
+                <div>
+                  <dt>{{ field[0] }}</dt>
+                  <dd>{{ field[1] }}</dd>
+                </div>
+              } @empty {
+                <div>
+                  <dt>Details</dt>
+                  <dd>No additional details available.</dd>
+                </div>
+              }
+            </dl>
+            @if (kind() === 'jobs' && row.description) {
+              <p class="description">{{ row.description }}</p>
+            }
+          </details>
+        }
+        <div class="actions">
+          @if (kind() === 'applications') {
+            <select
+              #status
+              [attr.aria-label]="'Status for application ' + row.id"
+              [disabled]="data.busy()"
+            >
+              @for (option of statuses; track option) {
+                <option [selected]="row.status === option">{{ option }}</option>
+              }
+            </select>
+            <button
+              class="primary"
+              [disabled]="data.busy()"
+              (click)="data.update(row.id, status.value)"
+            >
+              Update status
+            </button>
+          }
+          <button
+            class="danger"
+            [attr.aria-label]="'Delete ' + label() + ' #' + row.id"
+            [disabled]="data.busy()"
+            (click)="data.remove(kind(), row.id, row.title)"
+          >
+            Delete
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <p>No matching {{ kind() }}. Clear the filters to see all records.</p>
+    }
+  } @else {
+    <p>No {{ kind() }} available.</p>
+  }
+}
+

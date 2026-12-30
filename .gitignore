@@ -1,0 +1,39 @@
+# Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Java Spring Boot
+target/
+*.class
+
+# IDE
+.settings/
+.classpath
+.project
+.idea/
+.vscode/
+*.launch
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+*.p12
+*.jks
+
+# Database backups
+*.dpapi
+*backup*.sql
+*dump*.sql
+
+# Logs and temporary files
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

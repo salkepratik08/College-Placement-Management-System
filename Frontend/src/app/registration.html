@@ -1,0 +1,123 @@
+<main>
+  <app-campus />
+  <section>
+    <form novalidate (submit)="submit($event)" (input)="error.set('')">
+      <h1 tabindex="-1">Create account</h1>
+      <p>Join your campus placement portal.</p>
+      <fieldset [disabled]="loading()">
+        <legend>Register as</legend>
+        <div class="roles">
+          @for (item of roles; track item) {
+            <label class="choice">
+              <input
+                type="radio"
+                name="role"
+                [value]="item"
+                [checked]="role() === item"
+                (change)="choose(item)"
+              />
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                @if (item === 'Student') {
+                  <path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7" />
+                } @else {
+                  <rect x="3" y="7" width="18" height="14" rx="2" />
+                  <path d="M8 7V4h8v3M3 12q9 4 18 0M12 13v3" />
+                }</svg
+              >{{ item }}</label
+            >
+          }
+        </div>
+        <label for="name">{{ nameLabel() }}</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M4 21v-2a8 6 0 0 1 16 0v2" />
+          </svg>
+          <input
+            id="name"
+            [formField]="fields.name"
+            [attr.autocomplete]="role() === 'Student' ? 'name' : 'organization'"
+            [placeholder]="role() === 'Student' ? 'Enter your full name' : 'Enter company name'"
+            aria-describedby="name-error"
+          />
+        </div>
+        <div id="name-error" class="error">
+          @if (fields.name().touched() && fields.name().invalid()) {
+            Enter your {{ role() === 'Student' ? 'full name' : 'company name' }}.
+          }
+        </div>
+        <label for="email">Email address</label>
+        <div class="field">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <path d="M3 7l9 6 9-6" />
+          </svg>
+          <input
+            type="email"
+            id="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            [formField]="fields.email"
+            aria-describedby="email-error"
+          />
+        </div>
+        <div class="error" id="email-error">
+          @if (fields.email().touched() && fields.email().invalid()) {
+            Enter a valid email address.
+          }
+        </div>
+        @for (key of passwords; track key) {
+          <label [for]="key">{{ key === 'password' ? 'Password' : 'Confirm password' }}</label>
+          <div class="field">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="4" y="10" width="16" height="11" rx="2" />
+              <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2" />
+            </svg>
+            <input
+              [id]="key"
+              [type]="visible[key]() ? 'text' : 'password'"
+              [formField]="fields[key]"
+              [placeholder]="key === 'password' ? 'At least 8 characters' : 'Repeat your password'"
+              autocomplete="new-password"
+              [attr.aria-describedby]="key + '-error'"
+            />
+            <button
+              type="button"
+              [attr.aria-label]="
+                (visible[key]() ? 'Hide ' : 'Show ') +
+                (key === 'password' ? 'password' : 'password confirmation')
+              "
+              (click)="visible[key].set(!visible[key]())"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M2 12Q12-3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                @if (visible[key]()) {
+                  <path d="M3 3l18 18" />
+                }
+              </svg>
+            </button>
+          </div>
+          <div class="error" aria-live="polite" [id]="key + '-error'">
+            @if (fields[key]().touched() && fields[key]().invalid()) {
+              {{
+                key === 'password'
+                  ? 'Use at least 8 characters, including a non-space character, and no more than 72 UTF-8 bytes.'
+                  : 'Passwords must match.'
+              }}
+            }
+          </div>
+        }
+      </fieldset>
+      <div role="alert" class="error">{{ error() }}</div>
+      <button type="submit" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spin"></span>Creating account…
+        } @else {
+          Create account
+        }
+      </button>
+      <footer>Already have an account? <a routerLink="/login">Sign in</a></footer>
+    </form>
+  </section>
+</main>

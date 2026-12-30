@@ -1,0 +1,181 @@
+﻿button,
+input,
+textarea,
+select {
+  font: inherit;
+  font-size: 0.94rem;
+  padding: 10px 13px;
+  color: #123664;
+  background: white;
+  border: 1px solid #b4c3d8;
+  border-radius: 9px;
+  min-width: 0;
+  max-width: 100%;
+}
+button {
+  font-weight: 600;
+}
+button:hover {
+  background: #eff5ff;
+}
+.primary {
+  background: #123664;
+  color: white;
+  border-color: #123664;
+}
+.primary:hover {
+  background: #235597;
+}
+.danger,
+small {
+  color: #a12039;
+}
+.filters,
+.actions,
+article {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filters {
+  margin-bottom: 16px;
+}
+.filters input {
+  flex: 3 1 240px;
+}
+.filters select {
+  flex: 1 1 140px;
+}
+article {
+  padding: 16px 0;
+  justify-content: space-between;
+  border-top: 1px solid #e1e9f5;
+}
+h3 {
+  margin: 0;
+  font-size: 1.03rem;
+}
+.muted,
+details,
+p {
+  color: #48607b;
+  font-size: 0.94rem;
+}
+details {
+  flex: 0 0 100%;
+}
+details p {
+  white-space: pre-line;
+}
+summary {
+  cursor: pointer;
+  color: #164983;
+  font-weight: 600;
+  padding: 4px 0;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #dee6f1;
+  border-radius: 16px;
+  background: white;
+  padding: clamp(14px, 3vw, 32px);
+}
+legend {
+  font-weight: 700;
+  background: white;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0 24px;
+}
+.wide {
+  grid-column: 1/-1;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.fields input,
+textarea {
+  width: 100%;
+  font-size: 1rem;
+}
+textarea {
+  resize: vertical;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+th,
+td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #e1e9f5;
+}
+th {
+  background: #f4f7fc;
+}
+span {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 22px;
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+[data-status='Pending'] {
+  background: #fff3d6;
+  color: #804600;
+}
+[data-status='Selected'] {
+  background: #d9f7ea;
+  color: #07583d;
+}
+[data-status='Rejected'] {
+  background: #ffe7eb;
+  color: #98233a;
+}
+@media (max-width: 700px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px), (min-width: 901px) and (max-width: 1100px) {
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+  tr {
+    border-top: 1px solid #ccd9e8;
+    padding: 12px 0;
+  }
+  td {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    border: none;
+  }
+  td[data-label]:before {
+    content: attr(data-label);
+    font-weight: 600;
+    flex: none;
+  }
+}

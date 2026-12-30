@@ -1,0 +1,99 @@
+<aside>
+  <strong
+    ><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7" /></svg
+    >Placement Portal</strong
+  >
+  <nav aria-label="Student">
+    @for (item of pages; track item) {
+      <button
+        [attr.aria-current]="page() === item ? 'page' : null"
+        (click)="page.set(item); heading.focus()"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          @switch ($index) {
+            @case (0) {
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+            }
+            @case (1) {
+              <rect x="3" y="7" width="18" height="14" rx="2" />
+              <path d="M8 7V4h8v3M3 12q9 4 18 0" />
+            }
+            @default {
+              <path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3" />
+            }
+          }</svg
+        >{{ item }}
+      </button>
+    }
+  </nav>
+  <button class="logout" (click)="auth.logout()">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5" /></svg
+    >Sign out
+  </button>
+</aside>
+<main>
+  <header>
+    <div>Welcome, <bdi>{{ auth.displayName() ?? 'Student' }}</bdi></div>
+    <button (click)="refresh()" [disabled]="busy()">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6" /></svg
+      >Refresh
+    </button>
+  </header>
+  <div class="content">
+    <h1 #heading tabindex="-1">{{ page() === 'Overview' ? 'Student dashboard' : page() }}</h1>
+    @if (page() === 'Overview') {
+      <div class="stats">
+        @for (stat of data.stats(); track stat.label) {
+          <div>
+            {{ stat.label }}<b>{{ stat.count ?? '—' }}</b>
+          </div>
+        }
+      </div>
+    }
+    <div role="status">{{ data.notice() }}</div>
+    <div role="alert">{{ data.failure() }}</div>
+    @if (data.historyError()) {
+      <p role="alert">
+        Applications unavailable. {{ data.historyError() }}
+        <button (click)="data.loadHistory()">Retry</button>
+      </p>
+    } @else if (!data.history()) {
+      <p role="status">Loading applications…</p>
+    }
+    @if (page() !== 'My applications') {
+      <app-job-board />
+    }
+    @if (page() !== 'Available jobs') {
+      <section>
+        <h2>My applications</h2>
+        @if (data.history(); as records) {
+          @if (records.length) {
+            <table>
+              <thead>
+                <tr>
+                  <th>Position</th>
+                  <th>Company</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (record of records; track $index) {
+                  <tr>
+                    <td>{{ record.title }}</td>
+                    <td>{{ record.company || '—' }}</td>
+                    <td>
+                      <span [attr.data-status]="record.status">{{ record.status }}</span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p>You haven’t applied to any jobs yet.</p>
+          }
+        }
+      </section>
+    }
+  </div>
+</main>
